@@ -87,3 +87,15 @@ user's own Marathon 1 data at runtime (see `docs/INSTALLER_DESIGN.md`).
 - `docs/PROJECT_STATUS.md` / `HANDOFF.md`, `INSTALLER_DESIGN.md`, MIT `LICENSE` + `NOTICE`
   (Bungie IP boundary); in-game `M1SelfTest` console harness; `.gitignore` hardened so no
   generated/Bungie asset can be committed.
+- README rewritten around what is actually published: Releases carry only the
+  `M1AssetSetup` converter (not the game); the game installer stays local-only until the
+  cooked Sprites/Audio/UI are runtime-loaded or replaced with original content.
+- CI (`build-m1-asset-setup.yml`) fixed: valid YAML, ships the whole PyInstaller
+  `--onedir` folder as a zip + SHA-256 (v0.1.0's bare `.exe` could not start without
+  `_internal\`), smoke-tests the frozen exe, attaches to the Release on `v*` tags.
+- `Tools/check_public_tree.py` rewritten: the working-tree scan actually runs, the
+  history check works on Windows, and personal patterns live in a gitignored local file.
+- `.gitignore`: the Bungie-UI-art and build-output patterns had been appended as UTF-16
+  (git ignored them); re-written as UTF-8. EULA §4 aligned with the MIT `LICENSE`.
+- Fixed double-encoded UTF-8 (mojibake) in `HANDOFF.md`, `MIGRATION.md`,
+  `PROJECT_STATUS.md`.

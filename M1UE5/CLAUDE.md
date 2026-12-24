@@ -312,8 +312,9 @@ material in your `vendor/` directory.
 
 ## Current build status
 
-See **`docs/PROJECT_STATUS.md`** for the full handoff (pipeline commands,
-headless-loop internals, gotchas). Summary table:
+See **`docs/HANDOFF.md`** for the current, detailed state and gotchas,
+**`docs/TOOLS.md`** for the pipeline, and `docs/PROJECT_STATUS.md` for the
+headless-loop internals (an older snapshot). Summary table:
 
 | System              | Status       | Notes |
 |---------------------|--------------|-------|
@@ -326,8 +327,10 @@ headless-loop internals, gotchas). Summary table:
 | Walkable level (collision + real spawn + FP) | ✅ Done | All 37: complex-as-simple collision + real PlayerStart (correct facing) from placements; first-person verify render + collision-config assert via `ue5_mrq_render.py` with `M1_VIEW=fp` |
 | Playable walking build (C++ pawn + GameMode + double-click .exe) | ✅ Done | `Source/M1UE5`: `AM1Character` (first-person — WASD walk, mouse look, Space jump, gravity + collision vs the sector meshes) + `AM1GameMode`; legacy input maps in `DefaultInput.ini`. `RunUAT BuildCookRun` → `Build/Windows/M1UE5.exe` (cooks `L_00_Arrival`); boots with `M1GameMode`, 0 errors. Project is now a C++/Blueprint hybrid. |
 | Roam all 37 levels (cooked + in-game switcher) | ✅ Done | All 37 cooked into `M1UE5.exe`; `[` / `]` (or PageUp/Dn) cycle levels in-game via `AM1Character` + `UGameplayStatics::OpenLevel`, with an on-screen level name. Verified `L_30_Arena` loads on demand from the pak. |
-| Campaign flow (story order, terminals, transitions) | 🔲 Not started | Replace free-roam cycling with real progression + terminal gating |
-| Player movement / feel | 🔲 Not started ||
+| Campaign flow (story order, terminals, transitions) | ✅ v1 | Exit-terminal level progression (epilogue on the final level); runtime mode (`L_Runtime` + `AM1RuntimeLevel`) is the campaign default |
+| Player movement / feel | ✅ v1 | Tuned in `M1Tuning.h` (canonical ~430 cm/s walk, 75° FOV, pawn fit to Marathon rooms) |
+| Multiplayer | 🟡 In progress | Co-op, record/replay, Carnage/KOTH/Tag/Team (UE-native); networked gameplay playtest tabled — see `docs/HANDOFF.md` |
+| Distribution (bring-your-own-data) | 🟡 In progress | `M1AssetSetup` converter published via CI on `v*` tags; `M1UE5-Setup.exe` builds locally but is **not publishable** until cooked `/Game/Sprites|Audio|UI` are runtime-loaded or replaced with originals (see root `README.md`) |
 | Weapons             | ✅ Done (v1) | Full 7-weapon M1 arsenal in `UM1WeaponComponent`, canonical Physics.phys stats + secondary triggers (AR grenade / Fusion charge / Alien burst); `AM1Projectile` for bolts/rockets/grenades. Visuals = HUD sprite viewmodel; muzzle flash/decals TBD |
 | Enemy AI            | ✅ Done (v1) | `AM1Enemy` billboards spawned from `M1SpawnTable.h` (2232 placements, 30 types); idle→activate→chase→melee, canonical vitality/speed/sounds, corpses persist. Ranged attacks + view-angle frames TBD |
 | Terminal system     | ✅ v1 | 231 page-art PNGs (`appl_term*`) → `/Game/UI/Terminals/T_term<id>_p<page>`; `AM1Character::OpenNearestTerminal` (proximity+facing, freezes movement+look) + `AM1HUD::DrawTerminal` (paged green screens, `[E]` advances); exit terminal → `AdvanceLevel`. Live text rendering (vs baked PICTs) TBD |

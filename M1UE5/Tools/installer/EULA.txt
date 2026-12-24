@@ -18,9 +18,7 @@ by Bungie, Microsoft, the Aleph One project, or any rights holder of Marathon.
 
 This installer contains NO Marathon game data (no maps, artwork, sounds, or other
 Bungie-authored content). The game loads YOUR OWN copy of the Marathon 1 data at
-runtime.
-
-To play, you must independently obtain the original Marathon 1 data files
+runtime. You must independently obtain the original Marathon 1 data files
 (Map.scen, Shapes.shps, Sounds.sndz, Physics.phys) -- for example from the freeware
 release distributed by the Aleph One project -- and you must have the right to use
 that data. Setup can convert it for you, or you can run "Asset Setup" later from the
@@ -35,11 +33,15 @@ data complies with the terms under which you obtained it and with applicable law
 Do not use this software with data you do not have the right to use.
 
 
-4. OPEN SOURCE / NON-COMMERCIAL
+4. OPEN SOURCE LICENSE (MIT)
 
-The Marathon UE5 source code and tools are provided for free, non-commercial use.
-You may not sell this software or charge for access to it. Distribution of any
-build that bundles Bungie-authored data is NOT permitted.
+The Marathon UE5 source code and tools are provided under the MIT License. See the
+project's root LICENSE file for full terms. MIT permits commercial and non-commercial
+use, modification, distribution, sublicensing, and use in derivative works. THE SOFTWARE
+IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND. Where this agreement and the MIT
+License differ about the source code and tools, the MIT License governs. The MIT
+License covers only the original Marathon UE5 code and tools; it grants no rights to
+Marathon game data or any other Bungie-authored content (see sections 2 and 3).
 
 
 5. NO WARRANTY

@@ -4,10 +4,18 @@ A per-user (no-admin) `Setup.exe` that installs the runtime-loading game, gates 
 EULA, lets the user **locate** their own Marathon 1 data (never downloads it), runs the
 frozen converter into `%LOCALAPPDATA%\M1UE5\Data`, and launches the game.
 
+> **Not for public distribution yet.** The installer itself contains no Bungie data
+> files, but the cooked game payload still includes assets *generated from* Bungie data
+> (`/Game/Sprites`, `/Game/Audio`, `/Game/UI` via `DirectoriesToAlwaysCook`). Under the
+> project's distribution policy (root `NOTICE`, `M1UE5/CLAUDE.md`), `M1UE5-Setup.exe` is for
+> local testing only until those assets load at runtime from the user's cache or are
+> replaced with original content. Only the Asset Setup converter is published on GitHub
+> Releases (built by `.github/workflows/build-m1-asset-setup.yml`).
+
 ## Files
 - `M1UE5.iss` — the Inno Setup script (Welcome → EULA → locate-data page → install →
   prerequisites → convert → launch → uninstaller).
-- `EULA.txt` — the agreement the wizard requires accepting (open-source, non-commercial,
+- `EULA.txt` — the agreement the wizard requires accepting (MIT-licensed code,
   bring-your-own-data, no warranty).
 - `build_installer.ps1` — verifies the payload, finds `iscc.exe`, compiles, prints the
   output path + its SHA-256.

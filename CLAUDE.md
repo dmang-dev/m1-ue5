@@ -7,7 +7,7 @@ programmatically rather than hand-authored.
 ## Layout
 
 ```
-C:\m1-ue5\
+m1-ue5/
 ├── M1UE5/            # the UE5 project + Python tooling + docs  ← active work
 │   └── CLAUDE.md     # **authoritative project guide** — read this
 ├── M1SOURCE/         # Marathon 1 Aleph One data (Bungie IP, gitignored)
