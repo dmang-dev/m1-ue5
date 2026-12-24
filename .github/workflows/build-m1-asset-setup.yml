@@ -62,7 +62,8 @@ jobs:
           $zip = "out/$name.zip"
           Compress-Archive -Path out/dist/M1AssetSetup -DestinationPath $zip
           $sha = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
-          "$sha  $name.zip" | Out-File -Encoding ascii "out/$name.zip.sha256"
+          # LF-only so `sha256sum -c` works (Out-File would write CRLF)
+          [IO.File]::WriteAllText("$PWD/out/$name.zip.sha256", "$sha  $name.zip`n")
           Write-Host "$name.zip  SHA-256 $sha"
           "name=$name" >> $env:GITHUB_OUTPUT
 
