@@ -83,9 +83,8 @@ Getting to a downloadable game means one of these:
    Options: `--cache <dir>` writes somewhere other than `%LOCALAPPDATA%\M1UE5\Data`;
    `--force` reconverts even if the cache is already current.
 
-> **Known issue with v0.1.0:** that release has only a bare `M1AssetSetup.exe`, without
-> its `_internal\` folder, so it fails to start. Use a later release (the build
-> workflow now publishes the whole folder as a zip), or build it yourself (below).
+> v0.1.0 shipped a bare `M1AssetSetup.exe` without its `_internal\` folder, so it could
+> not start; that release was withdrawn. Use v0.1.1 or later.
 
 Windows SmartScreen may warn because the build is unsigned. Each release includes a
 `.sha256` file so you can check the download.
